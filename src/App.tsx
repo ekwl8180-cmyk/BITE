@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Gift, X } from 'lucide-react'
 import { BottomNav } from './components/BottomNav'
 import { Loading } from './components/Ui'
+import { useApp } from './hooks/AppContext'
 
 const HomeScreen = lazy(() => import('./screens/HomeScreen'))
 const MenuScreen = lazy(() => import('./screens/MenuScreen'))
@@ -16,6 +18,7 @@ export function App() {
   const location = useLocation()
   const navigate = useNavigate()
   const reduceMotion = useReducedMotion()
+  const { rewardDialogOpen, closeRewardDialog } = useApp()
   const history = useRef<string[]>(['/'])
   const isPrimary = ['/', '/menu', '/cart', '/profile'].includes(location.pathname)
 
@@ -63,5 +66,18 @@ export function App() {
       </Suspense>
     </div>
     {isPrimary && <BottomNav/>}
+    <AnimatePresence>
+      {rewardDialogOpen && <motion.div className="reward-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.section className="reward-dialog" role="dialog" aria-modal="true" aria-labelledby="reward-title" initial={{ y: 14, scale: .97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 8, scale: .98 }} transition={{ duration: reduceMotion ? 0 : .18 }}>
+          <button className="reward-close" aria-label="Закрыть" onClick={closeRewardDialog}><X size={17}/></button>
+          <span className="reward-confetti">✳</span>
+          <p className="eyebrow">BITE CLUB · 6 ИЗ 6</p>
+          <h2 id="reward-title">Поздравляем!<br/>Ты собрал все штампы</h2>
+          <p>Бесплатное комбо уже ждёт тебя в меню. Выбирай награду и добавляй в заказ.</p>
+          <button className="button button-primary" onClick={() => { closeRewardDialog(); navigate('/menu', { state: { category: 'Комбо' } }) }}><Gift size={17}/> Забрать комбо</button>
+          <button className="reward-later" onClick={closeRewardDialog}>Заберу позже</button>
+        </motion.section>
+      </motion.div>}
+    </AnimatePresence>
   </div>
 }

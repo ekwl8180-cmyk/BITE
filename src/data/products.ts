@@ -2,6 +2,11 @@ import type { Category, Product } from '../types'
 
 export const CATEGORIES: Category[] = ['Бургеры', 'Комбо', 'Закуски', 'Напитки']
 
+export const CLUB_REWARD_PRODUCT: Product = {
+  id: 'club-combo', name: 'Комбо за штампы', category: 'Комбо', price: 0,
+  description: 'Твой подарок за 6 штампов BITE CLUB. Забирай!', calories: 990, art: 'combo', tag: 'Подарок',
+}
+
 export const PRODUCTS: Product[] = [
   { id: 'double-cheese', name: 'Дабл чизбургер', category: 'Бургеры', price: 389, description: 'Две сочные котлеты, чеддер, маринованный огурец и фирменный соус.', calories: 640, art: 'burger', tag: 'Хит' },
   { id: 'smash-classic', name: 'Смэш классик', category: 'Бургеры', price: 329, description: 'Хрустящие края, расплавленный сыр, лук и соус BITE.', calories: 520, art: 'burger' },
@@ -22,4 +27,4 @@ export const PRODUCTS: Product[] = [
   { id: 'milkshake', name: 'Молочный коктейль', category: 'Напитки', price: 229, description: 'Густой ванильный коктейль из настоящего молока.', calories: 310, art: 'drink' },
 ]
 
-export const findProduct = (id: string | undefined) => PRODUCTS.find((product) => product.id === id)
+export const findProduct = (id: string | undefined) => id === CLUB_REWARD_PRODUCT.id ? CLUB_REWARD_PRODUCT : PRODUCTS.find((product) => product.id === id)

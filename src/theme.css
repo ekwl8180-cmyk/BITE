@@ -1,0 +1,272 @@
+:root {
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-editorial: "Iowan Old Style", "Palatino Linotype", Baskerville, Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+body,
+button,
+input {
+  font-family: var(--font-ui);
+}
+
+.app-shell {
+  background-color: #171817;
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgba(230, 79, 54, .14), transparent 24rem),
+    radial-gradient(ellipse at 100% 62%, rgba(243, 196, 75, .075), transparent 26rem),
+    radial-gradient(rgba(246, 239, 226, .075) .55px, transparent .8px),
+    linear-gradient(148deg, #171817 0%, #1d201c 48%, #161715 100%);
+  background-size: auto, auto, 17px 17px, auto;
+}
+
+.greeting h1,
+.screen-heading h1,
+.weekly-card h2,
+.section-heading h2,
+.club-card h2,
+.profile-section-head h2,
+.detail-title h1,
+.success-hero h1,
+.error-screen h1,
+.empty-cart h2,
+.empty-search h2,
+.form-section-title h2,
+.order-detail-heading h2,
+.profile-card h2 {
+  font-family: var(--font-display);
+  letter-spacing: -.045em;
+}
+
+.weekly-card h2,
+.detail-title h1,
+.success-hero h1 {
+  font-family: var(--font-editorial);
+  letter-spacing: -.035em;
+}
+
+.brand-lockup,
+.brand-mark,
+.stat-card strong {
+  font-family: var(--font-display);
+}
+
+.eyebrow,
+.weekly-kicker,
+.club-level,
+.menu-count,
+.product-tag,
+.weekly-number,
+.home-footer,
+.club-top,
+.status-live,
+.profile-tag,
+.detail-title .eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: .075em;
+}
+
+.product-title-row h3,
+.cart-item-title h3 {
+  font-family: var(--font-display);
+}
+
+.product-title-row strong,
+.weekly-price,
+.detail-title > span,
+.total-line strong,
+.order-items strong {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.fulfillment-switch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(246, 239, 226, .1);
+  border-radius: 12px;
+  background: rgba(17, 18, 17, .48);
+}
+
+.fulfillment-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #aaa99e;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fulfillment-option.selected {
+  background: #302d25;
+  color: #f5eedf;
+}
+
+.fulfillment-option.selected svg {
+  color: var(--yellow);
+}
+
+.fulfillment-option.delivery {
+  cursor: pointer;
+}
+
+.fulfillment-option.delivery:hover {
+  color: var(--cream);
+}
+
+.fulfillment-option.delivery span {
+  padding: 3px 4px;
+  border-radius: 4px;
+  background: rgba(243, 196, 75, .12);
+  color: var(--yellow);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: .02em;
+}
+
+.delivery-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -16px 0 16px;
+  padding: 9px 11px;
+  border: 1px solid rgba(243, 196, 75, .17);
+  border-radius: 9px;
+  background: rgba(243, 196, 75, .07);
+  color: #e9d9ae;
+  font-size: 9px;
+}
+
+.delivery-note button {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: #b8ab88;
+}
+
+.reward-price {
+  color: var(--green) !important;
+  font-family: var(--font-mono);
+  font-size: 8px !important;
+}
+
+.reward-quantity {
+  padding: 0 9px;
+  color: #d5c78d;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.add-button.added {
+  background: #83b36f;
+  color: #1d281a;
+}
+
+.add-button:disabled {
+  cursor: default;
+}
+
+.reward-overlay {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 11, 10, .78);
+}
+
+.reward-dialog {
+  position: relative;
+  width: min(100%, 330px);
+  padding: 29px 23px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 196, 75, .24);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(230, 79, 54, .17), transparent 12rem),
+    linear-gradient(145deg, #282923, #1e201d 68%);
+  text-align: center;
+}
+
+.reward-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(246, 239, 226, .1);
+  border-radius: 50%;
+  background: rgba(23, 24, 23, .55);
+  color: #bcb9ad;
+}
+
+.reward-confetti {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 15px;
+  border: 1px solid rgba(243, 196, 75, .35);
+  border-radius: 20px;
+  background: rgba(243, 196, 75, .12);
+  color: var(--yellow);
+  font-size: 38px;
+}
+
+.reward-dialog .eyebrow {
+  justify-content: center;
+  color: var(--yellow);
+}
+
+.reward-dialog h2 {
+  margin: 9px 0;
+  font-family: var(--font-editorial);
+  font-size: 27px;
+  line-height: 1.07;
+  letter-spacing: -.04em;
+}
+
+.reward-dialog > p:not(.eyebrow) {
+  margin: 0 auto 18px;
+  max-width: 245px;
+  color: #aaa99f;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.reward-dialog > .button {
+  width: 100%;
+  justify-content: center;
+}
+
+.reward-later {
+  margin-top: 12px;
+  padding: 7px 12px;
+  border: 0;
+  background: transparent;
+  color: #aaa99f;
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reward-overlay,
+  .reward-dialog {
+    transition-duration: .01ms !important;
+  }
+}

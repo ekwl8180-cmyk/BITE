@@ -5,6 +5,7 @@ import { App } from './App'
 import { AppProvider } from './hooks/AppContext'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import './styles.css'
+import './theme.css'
 
 try {
   window.Telegram?.WebApp?.ready?.()
