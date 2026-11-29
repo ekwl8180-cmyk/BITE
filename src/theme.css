@@ -179,6 +179,139 @@ input {
   cursor: default;
 }
 
+/* Premium surface treatment: layered color, fine lines and warm metallic edges. */
+.weekly-card {
+  border: 1px solid rgba(255, 221, 166, .25);
+  background-image:
+    radial-gradient(ellipse at 88% 28%, rgba(255, 200, 117, .29), transparent 10rem),
+    repeating-linear-gradient(132deg, transparent 0 18px, rgba(255, 246, 226, .035) 18px 19px),
+    linear-gradient(118deg, #aa362b 0%, #cf4934 48%, #8f3029 100%);
+}
+
+.weekly-card:after {
+  content: "";
+  position: absolute;
+  right: 38px;
+  top: 19px;
+  width: 126px;
+  height: 126px;
+  border: 1px solid rgba(255, 236, 204, .13);
+  border-radius: 50%;
+  outline: 1px solid rgba(255, 236, 204, .07);
+  outline-offset: 9px;
+  pointer-events: none;
+}
+
+.weekly-art {
+  z-index: 1;
+  filter: saturate(1.12);
+}
+
+.sunburst {
+  border: 1px solid rgba(255, 249, 224, .76);
+  outline: 1px solid rgba(255, 249, 224, .35);
+  outline-offset: 3px;
+}
+
+.product-card {
+  border: 1px solid rgba(239, 207, 147, .12);
+  background: linear-gradient(155deg, rgba(42, 42, 36, .94), rgba(28, 30, 27, .98));
+}
+
+.product-visual {
+  isolation: isolate;
+  background-color: #292b26;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(242, 207, 142, .13), transparent 48%),
+    repeating-linear-gradient(135deg, transparent 0 15px, rgba(255, 255, 255, .018) 15px 16px),
+    linear-gradient(140deg, #38312a, #242521);
+}
+
+.product-visual.art-burger {
+  background-image: radial-gradient(circle at 54% 48%, rgba(235, 156, 87, .22), transparent 54%), repeating-linear-gradient(135deg, transparent 0 15px, rgba(255, 244, 218, .022) 15px 16px), linear-gradient(140deg, #513b31, #262621 78%);
+}
+
+.product-visual.art-combo {
+  background-image: radial-gradient(circle at 55% 44%, rgba(243, 196, 75, .19), transparent 54%), repeating-linear-gradient(135deg, transparent 0 15px, rgba(255, 244, 218, .022) 15px 16px), linear-gradient(140deg, #693b31, #282421 78%);
+}
+
+.product-visual.art-fries {
+  background-image: radial-gradient(circle at 52% 44%, rgba(248, 191, 80, .24), transparent 54%), repeating-linear-gradient(135deg, transparent 0 15px, rgba(255, 244, 218, .022) 15px 16px), linear-gradient(140deg, #64502e, #282722 78%);
+}
+
+.product-visual.art-wings {
+  background-image: radial-gradient(circle at 52% 47%, rgba(229, 115, 65, .25), transparent 56%), repeating-linear-gradient(135deg, transparent 0 15px, rgba(255, 244, 218, .022) 15px 16px), linear-gradient(140deg, #503128, #272321 78%);
+}
+
+.product-visual.art-drink {
+  background-image: radial-gradient(circle at 52% 46%, rgba(219, 102, 68, .22), transparent 55%), repeating-linear-gradient(135deg, transparent 0 15px, rgba(255, 244, 218, .022) 15px 16px), linear-gradient(140deg, #49383a, #242323 78%);
+}
+
+.product-visual:before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 12px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  border-top: 1px solid rgba(248, 224, 177, .35);
+  border-right: 1px solid rgba(248, 224, 177, .35);
+}
+
+.product-visual:after {
+  border-color: rgba(255, 232, 190, .11);
+  box-shadow: 0 0 0 12px rgba(255, 232, 190, .025);
+}
+
+.product-visual .food-art {
+  z-index: 1;
+  filter: saturate(1.16) contrast(1.04);
+}
+
+.detail-art {
+  border: 1px solid rgba(255, 234, 195, .23);
+  background-image: radial-gradient(ellipse at 70% 28%, rgba(255, 204, 125, .22), transparent 11rem), repeating-linear-gradient(130deg, transparent 0 20px, rgba(255, 246, 226, .035) 20px 21px), linear-gradient(135deg, #96372d, #ce4935 48%, #712e29);
+}
+
+.detail-art.art-drink {
+  background-image: radial-gradient(ellipse at 70% 28%, rgba(241, 198, 95, .24), transparent 11rem), repeating-linear-gradient(130deg, transparent 0 20px, rgba(255, 246, 226, .035) 20px 21px), linear-gradient(135deg, #624033, #a66c42 48%, #452d2a);
+}
+
+.detail-art.art-fries {
+  background-image: radial-gradient(ellipse at 70% 28%, rgba(255, 218, 121, .2), transparent 11rem), repeating-linear-gradient(130deg, transparent 0 20px, rgba(255, 246, 226, .035) 20px 21px), linear-gradient(135deg, #97412d, #d45133 48%, #773129);
+}
+
+.detail-art.art-wings {
+  background-image: radial-gradient(ellipse at 70% 28%, rgba(246, 177, 103, .2), transparent 11rem), repeating-linear-gradient(130deg, transparent 0 20px, rgba(255, 246, 226, .035) 20px 21px), linear-gradient(135deg, #593a2e, #996243 48%, #382923);
+}
+
+.club-card,
+.profile-loyalty {
+  border-color: rgba(233, 193, 101, .28);
+  background-image: radial-gradient(ellipse at 100% 0%, rgba(229, 192, 104, .12), transparent 13rem), linear-gradient(140deg, #2a2922, #20211e 76%);
+}
+
+.stamp-track span {
+  border-color: rgba(224, 193, 123, .47);
+  background: linear-gradient(145deg, #302f28, #252620);
+}
+
+.stamp-track span.filled {
+  border-color: #e4bd5f;
+  background: linear-gradient(145deg, #ffe68e, #dba93f);
+  color: #382b18;
+}
+
+.category-pill {
+  background-image: linear-gradient(145deg, rgba(255, 244, 220, .045), transparent 70%);
+}
+
+.button-primary {
+  background-image: linear-gradient(110deg, #ed6042, #cf3e30);
+  border: 1px solid rgba(255, 212, 176, .16);
+}
+
 .reward-overlay {
   position: absolute;
   z-index: 20;

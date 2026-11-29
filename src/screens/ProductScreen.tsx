@@ -28,7 +28,7 @@ export default function ProductScreen() {
 
   return <main className="screen product-screen">
     <Link to="/menu" className="back-link"><ArrowLeft size={17}/> Назад к меню</Link>
-    <div className={`detail-art art-${product.art}`}><span className="detail-tag">{product.category}</span><FoodArt type={product.art}/><span className="detail-sticker">BITE<br/>GOOD</span></div>
+    <div className={`detail-art art-${product.art}`}><span className="detail-tag">{product.category}</span><FoodArt type={product.art} variant={product.id}/><span className="detail-sticker">BITE<br/>GOOD</span></div>
     <div className="detail-title"><div><p className="eyebrow">{isReward ? 'НАГРАДА BITE CLUB · 6 ИЗ 6 ШТАМПОВ' : `${product.calories} ККАЛ · СДЕЛАЕМ СРАЗУ ПОСЛЕ ЗАКАЗА`}</p><h1>{product.name}</h1></div><span>{isReward ? 'ТВОЁ' : formatPrice(product.price)}</span></div>
     <p className="detail-description">{product.description}</p>
     {!isReward && <><section className="option-section"><div className="option-heading"><h2>{isDrink ? 'Размер напитка' : 'Размер порции'}</h2><span>Выбери один</span></div><div className="size-options">{sizeOptions.map((item) => <button key={item.name} className={`size-option ${size === item.name ? 'selected' : ''}`} onClick={() => setSize(item.name)}><span>{item.name}</span><small>{item.add > 0 ? `+${formatPrice(item.add)}` : item.add < 0 ? `−${formatPrice(-item.add)}` : 'включено'}</small>{size === item.name && <Check size={14}/>}</button>)}</div></section>
